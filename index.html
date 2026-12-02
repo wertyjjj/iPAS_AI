@@ -58,7 +58,7 @@ input[type=search]{flex:1 1 220px}select{max-width:100%}
 .status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center;margin-bottom:6px}
-.tag{background:var(--chip);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.tag{background:var(--chip);border-radius:6px;padding:1px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tag.hot{background:var(--redbg);color:var(--red);font-weight:500}
 .tag.img{border:1px dashed var(--red);color:var(--red);background:transparent}
 .tag.off{border:1px solid var(--ok);color:var(--ok);background:transparent}
@@ -180,7 +180,7 @@ function card(x){
   else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>`;
   else foot=`<button class="reveal" data-rev="${x.k}">看答案</button>`;
   const links=`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">原試卷</a>`+(x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:'');
-  return `<article class="card"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附圖（官方PDF截圖）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
+  return `<article class="card"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題截圖（官方PDF）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
   <div class="q">${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="附圖" loading="lazy">`).join('')}
   <div class="opts">${opts}</div><div class="foot">${foot}${links}</div>
   ${show&&x.fix?`<div class="exp">此題阿摩原標「${esc(x.fix)}」，與官方公告答案不同，已改用官方答案 ${esc(x.a)}。</div>`:''}
