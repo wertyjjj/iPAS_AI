@@ -73,6 +73,7 @@ input[type=search]{flex:1 1 220px}select{max-width:100%}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{color:var(--ok)}
 .opt.no{border-color:var(--red);background:var(--redbg)}.opt.no b{color:var(--red)}
 .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:14px}
+.pager{margin-bottom:12px}
 .ans{color:var(--red);font-weight:700}
 .reveal{font:inherit;font-size:14px;border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
 .exp{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:var(--redbg);border-radius:0 8px 8px 0;font-size:15px}
@@ -84,7 +85,16 @@ a{color:var(--red)}
 .totop{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 footer{font-size:13px;color:var(--mute);padding:0 0 40px}
-@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) 8em}.trow .track{grid-column:1/-1;order:3}.card{padding:14px}}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--chip)}.opt.sel b{color:var(--ink)}
+.picked{color:var(--ink);font-weight:700}.qno{color:var(--red);font-weight:700}
+.dock{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);margin-top:8px}
+.dockin{max-width:1040px;margin:0 auto;padding:10px max(4vw,14px);display:flex;gap:12px;align-items:center}
+.dl{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.pb{flex:1 1 120px;height:8px;border-radius:4px;background:var(--chip);overflow:hidden;min-width:80px}.pb i{display:block;height:100%;background:var(--red);transition:width .2s}
+#res{width:100%;color:var(--red);font-weight:700}#res:empty{display:none}
+.sbtn{font:inherit;font-weight:700;border:0;background:var(--red);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;white-space:nowrap}.sbtn:disabled{opacity:.45;cursor:default}
+.totop{position:static;width:44px;height:44px;flex:none;box-shadow:none}
+@media(max-width:600px){.dockin{gap:8px}.sbtn{padding:10px 14px}.trow{grid-template-columns:minmax(0,1fr) 8em}.trow .track{grid-column:1/-1;order:3}.card{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
@@ -116,27 +126,30 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 <button class="chip" id="fShuf" aria-pressed="false">隨機順序</button>
 </div>
 <div class="status"><span id="count"></span><span id="score"></span></div>
-<div class="tools"><span class="sync" id="sync" role="status" aria-live="polite">連線雲端存檔中…</span><button id="exp" type="button">複製進度</button><label>匯入進度<input type="file" id="imp" accept="application/json,.json,.txt"></label><button id="clrv" type="button">清除目前列表的作答</button></div>
+<div class="tools"><span class="sync" id="sync" role="status" aria-live="polite">連線雲端存檔中…</span><button id="exp" type="button">複製進度</button><label>匯入進度<input type="file" id="imp" accept="application/json,.json,.txt"></label><button id="clrv" type="button">清除本頁作答</button></div>
 <div id="list"></div>
-<div class="pager" id="more"><span id="pg"></span></div><button class="totop" id="top" aria-label="回到頂端">↑</button>
+<div class="pager"><button id="prev">上一頁</button><span id="pg"></span><button id="next">下一頁</button></div>
+<div class="dock"><div class="dockin"><div class="dl"><b id="prog"></b><span class="pb"><i id="pbar"></i></span><span id="res"></span></div><button id="submit" class="sbtn">提交本頁</button><button class="totop" id="top" aria-label="回到頂端">↑</button></div></div>
 <footer>本頁為個人讀書用整理。題目文字來源：阿摩線上測驗。19份官方公告試題（初級114-4、115-1～115-4；中級114-2、115-1、115-2）的答案已逐題對照iPAS官網「歷屆考題」PDF（<a href="https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources">ipd.nat.gov.tw</a>），附圖直接截自官方PDF；官方樣題與網友整理題的答案來自阿摩。主題依關鍵字自動分類，可能有誤；重複出現依題幹與選項相似度判定。作答與標記會自動存在你這台裝置的瀏覽器（在Claude上開啟時則存到你的Claude雲端並跨裝置同步）；換裝置可用「複製進度」貼成.json檔，再到另一台「匯入進度」。</footer>
 </div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let Q=[],lv='初級',sj='',tp='',page=0,R=[],shown=0,order=null,st={ans:{},star:{}},docRef=null,saveT=null;
+let Q=[],lv='初級',sj='',tp='',page=0,R=[],order=null,st={ans:{},sub:{},star:{}},docRef=null,saveT=null,lastScore='';
 const F={fHot:false,fImg:false,fStar:false,fWrong:false,fNew:false,fShow:false,fShuf:false};
-const PER=40,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
+const PER=50,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
 const OFF='https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/';
 const SRCN={official:'官方公告',sample:'官方樣題',other:'網友整理'};
+const isSub=x=>!!st.sub[x.k],isWrong=x=>isSub(x)&&st.ans[x.k]!==x.a;
 function sync(cls,t){const e=$('#sync');e.className='sync '+cls;e.textContent=t}
-function loadLocal(){try{const s=JSON.parse(localStorage.getItem('ipas-aiap')||'null');if(s)st=s}catch(e){}st.ans=st.ans||{};st.star=st.star||{}}
+function norm(){st.ans=st.ans||{};st.star=st.star||{};if(!st.sub){st.sub={};for(const k in st.ans)st.sub[k]=1}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem('ipas-aiap')||'null');if(s)st=s}catch(e){}norm()}
 function save(){
   try{localStorage.setItem('ipas-aiap',JSON.stringify(st))}catch(e){}
   if(!docRef){sync('ok','已自動存在這台裝置 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}));return}
   sync('','儲存中…');clearTimeout(saveT);
-  saveT=setTimeout(async()=>{try{await docRef.set({ans:st.ans,star:st.star,t:Date.now()});sync('ok','已自動存到雲端 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))}catch(e){sync('warn','雲端儲存失敗，已暫存在本機')}},700);
+  saveT=setTimeout(async()=>{try{await docRef.set({ans:st.ans,sub:st.sub,star:st.star,t:Date.now()});sync('ok','已自動存到雲端 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))}catch(e){sync('warn','雲端儲存失敗，已暫存在本機')}},700);
 }
 async function initDb(){
   const to=setTimeout(()=>{if(!docRef)sync('warn','未連上雲端，進度暫存在這台裝置')},10000);
@@ -147,8 +160,9 @@ async function initDb(){
     docRef=d.collection('data/users/'+(await u.id())).doc('progress');
     const snap=await docRef.get();clearTimeout(to);
     const r=snap&&(typeof snap.data==='function'?snap.data():snap);
-    if(r){st.ans=Object.assign({},r.ans||{},st.ans);st.star=Object.assign({},r.star||{},st.star)}
-    sync('ok','雲端存檔已連線，作答與標記會自動儲存、跨裝置同步');render();
+    if(r){const rs=r.sub||(()=>{const o={};for(const k in (r.ans||{}))o[k]=1;return o})();
+      st.ans=Object.assign({},r.ans||{},st.ans);st.sub=Object.assign({},rs,st.sub);st.star=Object.assign({},r.star||{},st.star)}
+    sync('ok','雲端存檔已連線，作答與標記會自動儲存、跨裝置同步');render(true);
   }catch(e){clearTimeout(to);sync('warn','雲端存檔無法使用，進度暫存在本機')}
 }
 const inLv=()=>Q.filter(x=>x.lv===lv);
@@ -156,71 +170,90 @@ function base(){return inLv().filter(x=>!sj||x.sj===sj)}
 function filtered(){
   const s=$('#q').value.trim().toLowerCase(),src=$('#src').value,pp=$('#paper').value;
   let r=base().filter(x=>(!tp||x.tp===tp)&&(!src||x.src===src)&&(!pp||x.pid===pp)&&(!s||(x.q+' '+x.o.join(' ')).toLowerCase().includes(s))
-    &&(!F.fHot||x.dup)&&(!F.fImg||x.img)&&(!F.fStar||st.star[x.k])&&(!F.fWrong||(st.ans[x.k]&&st.ans[x.k]!==x.a))&&(!F.fNew||!st.ans[x.k]));
+    &&(!F.fHot||x.dup)&&(!F.fImg||x.img)&&(!F.fStar||st.star[x.k])&&(!F.fWrong||isWrong(x))&&(!F.fNew||!st.ans[x.k]));
   if(F.fShuf){if(!order){order={};Q.forEach(x=>order[x.k]=Math.random())}r=r.slice().sort((a,b)=>order[a.k]-order[b.k])}
   return r;
 }
 function renderHead(){
   document.querySelectorAll('.lv').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
-  const L=inLv(),d=L.filter(x=>st.ans[x.k]),r=d.filter(x=>st.ans[x.k]===x.a);
-  $('#sub').textContent=`${lv}共${L.length}題（官方公告${L.filter(x=>x.src==='official').length}題）｜已作答${d.length}題，答對率${d.length?Math.round(r.length/d.length*100):0}%`;
+  const L=inLv(),d=L.filter(isSub),r=d.filter(x=>!isWrong(x));
+  $('#sub').textContent=`${lv}共${L.length}題（官方公告${L.filter(x=>x.src==='official').length}題）｜已提交${d.length}題，答對率${d.length?Math.round(r.length/d.length*100):0}%`;
   const sjs=Object.keys(SJN[lv]);
   $('#tabs').innerHTML=[['','全部科目',L.length],...sjs.map(k=>[k,k+' '+SJN[lv][k],L.filter(x=>x.sj===k).length])].map(([k,n,c])=>`<button class="tab" data-sj="${k}" aria-pressed="${sj===k}">${esc(n)}<small>${c}</small></button>`).join('');
   const B=base(),tps=[...new Set(B.map(x=>x.tp))].sort((a,b)=>a==='其他'?1:b==='其他'?-1:a.localeCompare(b));
   const mx=Math.max(1,...tps.map(t=>B.filter(x=>x.tp===t).length));
-  $('#topics').innerHTML=tps.map(t=>{const A=B.filter(x=>x.tp===t),h=A.filter(x=>x.dup).length,dn=A.filter(x=>st.ans[x.k]).length;
+  $('#topics').innerHTML=tps.map(t=>{const A=B.filter(x=>x.tp===t),h=A.filter(x=>x.dup).length,dn=A.filter(isSub).length;
     return `<button class="trow" data-tp="${esc(t)}" aria-pressed="${tp===t}"><span class="nm">${esc(t)}</span><span class="track"><i style="width:${(A.length-h)/mx*100}%"></i><b style="width:${h/mx*100}%"></b></span><span class="ct">${A.length}題・做過${dn}</span></button>`}).join('');
   const ps=[...new Map(B.map(x=>[x.pid,x.pt])).entries()],cur=$('#paper').value;
   $('#paper').innerHTML='<option value="">全部試卷</option>'+ps.map(([id,t])=>`<option value="${id}" ${id===cur?'selected':''}>${esc(t)}</option>`).join('');
 }
 function card(x){
-  const a=st.ans[x.k],show=a||F.fShow||x.rev;
-  const opts=x.o.map((t,j)=>{const L='ABCDE'[j];let c='';if(show){if(x.a.includes(L))c='ok';else if(a===L)c='no'}
-    return `<button class="opt ${c}" data-k="${x.k}" data-o="${L}"><b>${L}</b><span>${esc(t)}</span></button>`}).join('');
+  const a=st.ans[x.k],g=isSub(x),show=g||F.fShow||x.rev;
+  const opts=x.o.map((t,j)=>{const L='ABCDE'[j];let c='';
+    if(show&&x.a.includes(L))c='ok';else if(g&&a===L)c='no';else if(a===L)c='sel';
+    return `<button class="opt ${c}" data-k="${x.k}" data-o="${L}" ${g?'aria-disabled="true"':''}><b>${L}</b><span>${esc(t)}</span></button>`}).join('');
   let foot='';
-  if(a)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span>正確答案：<span class="ans">${esc(x.a)}</span><button class="reveal" data-clr="${x.k}">重做</button>`;
-  else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>`;
-  else foot=`<button class="reveal" data-rev="${x.k}">看答案</button>`;
+  if(g)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span>正確答案：<span class="ans">${esc(x.a)}</span><button class="reveal" data-clr="${x.k}">重做</button>`;
+  else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>${a?`<span>（你選 ${esc(a)}，尚未提交）</span>`:''}`;
+  else foot=`${a?`<span class="picked">已選 ${esc(a)}</span>`:''}<button class="reveal" data-rev="${x.k}">看答案</button>`;
   const links=`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">原試卷</a>`+(x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:'');
   return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題截圖（官方PDF）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
-  <div class="q">${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="附圖" loading="lazy">`).join('')}
+  <div class="q"><span class="qno">${R.indexOf(x)+1}.</span> ${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="附圖" loading="lazy">`).join('')}
   <div class="opts">${opts}</div><div class="foot">${foot}${links}</div>
   ${show&&x.fix?`<div class="exp">此題阿摩原標「${esc(x.fix)}」，與官方公告答案不同，已改用官方答案 ${esc(x.a)}。</div>`:''}
   ${show&&x.src!=='official'?'<div class="foot" style="color:var(--mute);font-size:13px;margin-top:4px">答案來自阿摩，未經官方比對</div>':''}</article>`;
 }
-function stat(){const d=R.filter(x=>st.ans[x.k]),ok=d.filter(x=>st.ans[x.k]===x.a);
+const cur=()=>R.slice(page*PER,page*PER+PER);
+function bar(){
+  const C=cur(),n=C.length,a=C.filter(x=>st.ans[x.k]).length,p=C.filter(x=>st.ans[x.k]&&!isSub(x)).length,allSub=n&&C.every(isSub);
+  $('#prog').textContent=`本頁已作答 ${a} / ${n} 題`;
+  $('#submit').disabled=!p;$('#submit').textContent=p?`提交本頁（${p}題）`:(allSub?'本頁已全部提交':'提交本頁');
+  $('#res').textContent=lastScore;
+  $('#pbar').style.width=(n?a/n*100:0)+'%';
+}
+function stat(){
+  const pages=Math.max(1,Math.ceil(R.length/PER));
   $('#count').textContent=`符合條件 ${R.length} 題`;
-  $('#score').textContent=d.length?`其中已作答 ${d.length} 題，答對 ${ok.length} 題（${Math.round(ok.length/d.length*100)}%）`:'點選項即可作答';
-  $('#pg').textContent=R.length?(shown<R.length?`已顯示 ${shown} / ${R.length} 題，往下捲會自動載入更多`:`已顯示全部 ${R.length} 題`):'';}
-function more(){if(shown>=R.length)return;const add=R.slice(shown,shown+PER);shown+=add.length;$('#list').insertAdjacentHTML('beforeend',add.map(card).join(''));stat()}
-function render(){
-  renderHead();R=filtered();shown=0;
-  $('#list').innerHTML=R.length?'':'<p class="empty">沒有符合條件的題目，試著取消一些篩選。</p>';
-  more();
+  const C=cur(),d=C.filter(isSub),ok=d.filter(x=>!isWrong(x));
+  $('#score').textContent=d.length?`本頁已提交 ${d.length} 題，答對 ${ok.length} 題`:'選好答案後按下方「提交本頁」看成績';
+  $('#pg').textContent=`第 ${page+1} / ${pages} 頁（每頁${PER}題）`;$('#prev').disabled=page===0;$('#next').disabled=page>=pages-1;
+  bar();
+}
+function render(keep){
+  renderHead();R=filtered();const pages=Math.max(1,Math.ceil(R.length/PER));if(!keep)page=0;if(page>=pages)page=pages-1;
+  if(!keep)lastScore='';
+  $('#list').innerHTML=cur().length?cur().map(card).join(''):'<p class="empty">沒有符合條件的題目，試著取消一些篩選。</p>';
+  stat();
 }
 function refresh(k){renderHead();const x=byK(k),el=document.querySelector(`.card[data-card="${k}"]`);if(x&&el)el.outerHTML=card(x);stat()}
-new IntersectionObserver(es=>{if(es[0].isIntersecting)more()},{rootMargin:'800px'}).observe(document.getElementById('more'));
+function goPage(d){page+=d;lastScore='';render(true);scrollTo({top:$('#list').offsetTop-80})}
 const byK=k=>Q.find(x=>x.k===k);
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.lv){lv=t.dataset.lv;sj='';tp='';page=0;$('#paper').value='';location.hash=lv==='初級'?'junior':'senior';render();return}
-  if('sj' in t.dataset){sj=t.dataset.sj;tp='';page=0;$('#paper').value='';render();return}
-  if(t.dataset.tp){tp=tp===t.dataset.tp?'':t.dataset.tp;page=0;render();return}
-  if(t.id in F){F[t.id]=!F[t.id];t.setAttribute('aria-pressed',F[t.id]);if(t.id==='fShuf')order=null;page=0;render();return}
-  if(t.dataset.o){const x=byK(t.dataset.k);if(st.ans[x.k]||F.fShow||x.rev)return;st.ans[x.k]=t.dataset.o;save();refresh(x.k);return}
+  if(t.dataset.lv){lv=t.dataset.lv;sj='';tp='';$('#paper').value='';location.hash=lv==='初級'?'junior':'senior';render();return}
+  if('sj' in t.dataset){sj=t.dataset.sj;tp='';$('#paper').value='';render();return}
+  if(t.dataset.tp){tp=tp===t.dataset.tp?'':t.dataset.tp;render();return}
+  if(t.id in F){F[t.id]=!F[t.id];t.setAttribute('aria-pressed',F[t.id]);if(t.id==='fShuf')order=null;render();return}
+  if(t.dataset.o){const x=byK(t.dataset.k);if(isSub(x))return;st.ans[x.k]===t.dataset.o?delete st.ans[x.k]:st.ans[x.k]=t.dataset.o;save();refresh(x.k);return}
   if(t.dataset.rev){byK(t.dataset.rev).rev=1;refresh(t.dataset.rev);return}
-  if(t.dataset.clr){const x=byK(t.dataset.clr);delete st.ans[x.k];x.rev=0;save();refresh(x.k);return}
+  if(t.dataset.clr){const x=byK(t.dataset.clr);delete st.ans[x.k];delete st.sub[x.k];x.rev=0;save();refresh(x.k);return}
   if(t.dataset.star){const k=t.dataset.star;st.star[k]?delete st.star[k]:st.star[k]=1;save();refresh(k);return}
+  if(t.id==='submit'){const C=cur(),P=C.filter(x=>st.ans[x.k]&&!isSub(x));if(!P.length)return;P.forEach(x=>st.sub[x.k]=1);
+    const ok=P.filter(x=>st.ans[x.k]===x.a).length,un=C.filter(x=>!st.ans[x.k]).length;
+    lastScore=`本次成績：答對 ${ok} / ${P.length} 題（${Math.round(ok/P.length*100)}%）${un?`，另有 ${un} 題未作答`:''}`;
+    save();render(true);return}
+  if(t.id==='prev'&&page>0){goPage(-1);return}
+  if(t.id==='next'){goPage(1);return}
   if(t.id==='top'){scrollTo({top:0,behavior:'smooth'});return}
   if(t.id==='exp'){navigator.clipboard.writeText(JSON.stringify(st)).then(()=>sync('ok','進度已複製，可貼到文字檔保存')).catch(()=>sync('warn','無法複製到剪貼簿'))}
-  if(t.id==='clrv'){R.slice(0,shown).forEach(x=>{delete st.ans[x.k];x.rev=0});save();render()}
+  if(t.id==='clrv'){cur().forEach(x=>{delete st.ans[x.k];delete st.sub[x.k];x.rev=0});lastScore='';save();render(true)}
 });
-$('#q').addEventListener('input',()=>{page=0;render()});
-$('#src').addEventListener('change',()=>{page=0;render()});
-$('#paper').addEventListener('change',()=>{page=0;render()});
-$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.ans){st.ans=Object.assign(st.ans,s.ans);st.star=Object.assign(st.star,s.star||{});save();render();sync('ok','已匯入進度')}}catch(err){sync('warn','匯入失敗：檔案格式不符')}e.target.value=''});
+$('#q').addEventListener('input',()=>render());
+$('#src').addEventListener('change',()=>render());
+$('#paper').addEventListener('change',()=>render());
+$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const s=JSON.parse(await f.text());if(s.ans){st.ans=Object.assign(st.ans,s.ans);st.sub=Object.assign(st.sub,s.sub||Object.fromEntries(Object.keys(s.ans).map(k=>[k,1])));st.star=Object.assign(st.star,s.star||{});save();render(true);sync('ok','已匯入進度')}}catch(err){sync('warn','匯入失敗：檔案格式不符')}e.target.value=''});
 function fromHash(){if(location.hash==='#senior')lv='中級';else if(location.hash==='#junior')lv='初級'}
-addEventListener('hashchange',()=>{fromHash();sj='';tp='';page=0;render()});
+addEventListener('hashchange',()=>{fromHash();sj='';tp='';render()});
 loadLocal();fromHash();
 fetch('bank.json').then(r=>r.json()).then(P=>{
   P.forEach(p=>p.qs.forEach((q,i)=>Q.push({k:p.id+':'+i,pid:p.id,lv:p.level,src:p.src,file:p.file,pt:(SRCN[p.src]+'｜'+p.title.replace(/^(\d{3})-(\d)\s*/,'$1-$2 ')).slice(0,60),n:i+1,sj:q.sj,tp:q.tp,q:q.q,o:q.o,a:q.a,fix:q.fix,img:q.img,nofig:q.nofig,dup:q.dup})));
