@@ -126,6 +126,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let Q=[],lv='初級',sj='',tp='',page=0,order=null,st={ans:{},star:{}},docRef=null,saveT=null;
 const F={fHot:false,fImg:false,fStar:false,fWrong:false,fNew:false,fShow:false,fShuf:false};
 const PER=20,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
+const OFF='https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/';
 const SRCN={official:'官方公告',sample:'官方樣題',other:'網友整理'};
 function sync(cls,t){const e=$('#sync');e.className='sync '+cls;e.textContent=t}
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem('ipas-aiap')||'null');if(s)st=s}catch(e){}st.ans=st.ans||{};st.star=st.star||{}}
@@ -178,9 +179,10 @@ function card(x){
   if(a)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span>正確答案：<span class="ans">${esc(x.a)}</span><button class="reveal" data-clr="${x.k}">重做</button>`;
   else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>`;
   else foot=`<button class="reveal" data-rev="${x.k}">看答案</button>`;
+  const links=`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">原試卷</a>`+(x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:'');
   return `<article class="card"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag">${esc(x.tp)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附圖（官方PDF截圖）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
   <div class="q">${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="附圖" loading="lazy">`).join('')}
-  <div class="opts">${opts}</div><div class="foot">${foot}</div>
+  <div class="opts">${opts}</div><div class="foot">${foot}${links}</div>
   ${show&&x.fix?`<div class="exp">此題阿摩原標「${esc(x.fix)}」，與官方公告答案不同，已改用官方答案 ${esc(x.a)}。</div>`:''}
   ${show&&x.src!=='official'?'<div class="foot" style="color:var(--mute);font-size:13px;margin-top:4px">答案來自阿摩，未經官方比對</div>':''}</article>`;
 }
@@ -217,7 +219,7 @@ function fromHash(){if(location.hash==='#senior')lv='中級';else if(location.ha
 addEventListener('hashchange',()=>{fromHash();sj='';tp='';page=0;render()});
 loadLocal();fromHash();
 fetch('bank.json').then(r=>r.json()).then(P=>{
-  P.forEach(p=>p.qs.forEach((q,i)=>Q.push({k:p.id+':'+i,pid:p.id,lv:p.level,src:p.src,pt:(SRCN[p.src]+'｜'+p.title.replace(/^(\d{3})-(\d)\s*/,'$1-$2 ')).slice(0,60),n:i+1,sj:q.sj,tp:q.tp,q:q.q,o:q.o,a:q.a,fix:q.fix,img:q.img,nofig:q.nofig,dup:q.dup})));
+  P.forEach(p=>p.qs.forEach((q,i)=>Q.push({k:p.id+':'+i,pid:p.id,lv:p.level,src:p.src,file:p.file,pt:(SRCN[p.src]+'｜'+p.title.replace(/^(\d{3})-(\d)\s*/,'$1-$2 ')).slice(0,60),n:i+1,sj:q.sj,tp:q.tp,q:q.q,o:q.o,a:q.a,fix:q.fix,img:q.img,nofig:q.nofig,dup:q.dup})));
   render();initDb();
 }).catch(()=>{$('#list').innerHTML='<p class="empty">題庫載入失敗，請重新整理頁面。</p>'});
 }
