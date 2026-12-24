@@ -172,8 +172,8 @@ async function initDb(){
 const inLv=()=>Q.filter(x=>x.lv===lv);
 function base(){return inLv().filter(x=>!sj||x.sj===sj)}
 function filtered(){
-  const s=$('#q').value.trim().toLowerCase(),src=$('#src').value,pp=$('#paper').value;
-  let r=base().filter(x=>(!tp||x.tp===tp)&&(!ct||x.ct===ct)&&(!src||x.src===src)&&(!pp||x.pid===pp)&&(!s||(x.q+' '+x.o.join(' ')).toLowerCase().includes(s))
+  const s=$('#q').value.replace(/\s+/g,'').toLowerCase(),src=$('#src').value,pp=$('#paper').value;
+  let r=base().filter(x=>(!tp||x.tp===tp)&&(!ct||x.ct===ct)&&(!src||x.src===src)&&(!pp||x.pid===pp)&&(!s||(x.q+x.o.join('')).replace(/\s+/g,'').toLowerCase().includes(s))
     &&(!F.fHot||x.dup)&&(!F.fImg||x.img)&&(!F.fStar||st.star[x.k])&&(!F.fWrong||isWrong(x))&&(!F.fNew||!st.ans[x.k]));
   if(F.fShuf){if(!order){order={};Q.forEach(x=>order[x.k]=Math.random())}r=r.slice().sort((a,b)=>order[a.k]-order[b.k])}
   return r;
