@@ -111,7 +111,7 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 </header>
 <div class="tabs" id="tabs"></div>
 <section class="topics" aria-label="評鑑主題">
-<h2>評鑑主題與評鑑內容（依官方〈評鑑內容範圍參考〉115.06版；點選篩選，再點一次取消）</h2>
+<h2>評鑑主題與評鑑內容（依官方〈評鑑內容範圍參考〉115.12版；點選篩選，再點一次取消）</h2>
 <div id="topics"></div>
 <div class="legend"><span>題數</span><span class="r">其中重複出現的題目</span></div>
 </section>
@@ -134,7 +134,7 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 <div id="list"></div>
 <div class="pager"><button id="prev">上一頁</button><span id="pg"></span><button id="next">下一頁</button></div>
 <div class="dock"><div class="dockin"><div class="dl"><b id="prog"></b><span class="pb"><i id="pbar"></i></span><span id="res"></span></div><button id="submit" class="sbtn">提交本頁</button><button class="totop" id="top" aria-label="回到頂端">↑</button></div></div>
-<footer>本頁為個人讀書用整理。題目文字來源：阿摩線上測驗。19份官方公告試題（初級114-4、115-1～115-4；中級114-2、115-1、115-2）的答案已逐題對照iPAS官網「歷屆考題」PDF（<a href="https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources">ipd.nat.gov.tw</a>），附圖直接截自官方PDF；官方樣題與網友整理題的答案來自阿摩。評鑑主題／評鑑內容依官方〈評鑑內容範圍參考〉（115.06更新）以關鍵字自動分類，可能有誤；重複出現依題幹與選項相似度判定。作答與標記會自動存在你這台裝置的瀏覽器（在Claude上開啟時則存到你的Claude雲端並跨裝置同步）；換裝置可用「複製進度」貼成.json檔，再到另一台「匯入進度」。</footer>
+<footer>本頁為個人讀書用整理。題目文字來源：阿摩線上測驗。19份官方公告試題（初級114-4、115-1～115-4；中級114-2、115-1、115-2）的答案已逐題對照iPAS官網「歷屆考題」PDF（<a href="https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources">ipd.nat.gov.tw</a>），附圖直接截自官方PDF；官方樣題與網友整理題的答案來自阿摩。評鑑主題／評鑑內容依官方〈評鑑內容範圍參考〉（115.12更新，初級科目二起改稱「生成式/代理式AI應用與規劃」）以關鍵字自動分類，可能有誤；重複出現依題幹與選項相似度判定。作答與標記會自動存在你這台裝置的瀏覽器（在Claude上開啟時則存到你的Claude雲端並跨裝置同步）；換裝置可用「複製進度」貼成.json檔，再到另一台「匯入進度」。</footer>
 </div>
 <script>
 {
@@ -142,7 +142,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let Q=[],lv='初級',sj='',tp='',ct='',page=0,R=[],order=null,st={ans:{},sub:{},star:{}},docRef=null,saveT=null,lastScore='';
 const F={fHot:false,fImg:false,fStar:false,fWrong:false,fNew:false,fShow:false,fShuf:false};
-const PER=50,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
+const PER=50,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式/代理式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
 const OFF='https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/';
 const SRCN={official:'官方公告',sample:'官方樣題',other:'網友整理'};
 const isSub=x=>!!st.sub[x.k],isWrong=x=>isSub(x)&&st.ans[x.k]!==x.a;
