@@ -42,7 +42,12 @@ h1{font:700 clamp(26px,4.4vw,40px)/1.1 "Noto Serif TC",serif;margin:0 0 6px;text
 .track i{display:block;height:100%;background:var(--bar)}.track b{display:block;height:100%;background:var(--red)}
 .trow .ct{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
 .tgroup{padding:4px 0 6px;border-top:1px solid var(--line)}.tgroup:first-child{border-top:0}
-.thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-align:left;padding:8px 6px 4px;border-radius:8px;cursor:pointer;min-height:40px}
+.thead{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;text-align:left;padding:8px 6px 4px;border-radius:8px;cursor:pointer;min-height:40px}
+.thead .tn{flex:1}.chev{width:1em;color:var(--mute)}
+.trow.all .nm{color:var(--mute)}
+.thd{display:flex;align-items:center;justify-content:space-between;gap:10px}.thd h2{margin:0}
+.tgall{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;white-space:nowrap}
+.thint{font-size:13px;color:var(--mute);margin:4px 0 6px}
 .thead small{font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}.thead:hover{background:var(--chip)}.thead[aria-pressed=true]{background:var(--redbg);color:var(--red)}
 .trow.sub{padding-left:18px}.trow.sub .nm{font-size:14px}
 .legend{font-size:13px;color:var(--mute);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
@@ -60,14 +65,16 @@ input[type=search]{flex:1 1 220px}select{max-width:100%}
 .sync{font-size:13px;color:var(--mute);margin-right:auto}
 .sync.ok::before{content:"● ";color:var(--ok)}.sync.warn::before{content:"● ";color:var(--red)}
 .status{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 10px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center;margin-bottom:6px}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.q,.opt span,.exp{overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center;margin-bottom:6px;padding-right:40px}
+.tag.src{white-space:normal;overflow:visible}
 .tag{background:var(--chip);border-radius:6px;padding:1px 8px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .tag.hot{background:var(--redbg);color:var(--red);font-weight:500}
 .tag.img{border:1px dashed var(--red);color:var(--red);background:transparent}
 .tag.off{border:1px solid var(--ok);color:var(--ok);background:transparent}
 .tag.fixed{background:var(--okbg);color:var(--ok);font-weight:500}
-.star{margin-left:auto;font:inherit;font-size:20px;line-height:1;border:0;background:none;color:var(--mute);cursor:pointer;min-width:44px;min-height:36px}
+.star{position:absolute;top:8px;right:6px;font:inherit;font-size:20px;line-height:1;border:0;background:none;color:var(--mute);cursor:pointer;min-width:44px;min-height:36px}
 .star[aria-pressed=true]{color:var(--red)}
 .q{white-space:pre-wrap;margin:2px 0 10px;font-weight:500}
 .qimg{display:block;max-width:100%;height:auto;margin:6px 0 10px;border-radius:6px;background:#fff;border:1px solid var(--line)}
@@ -79,7 +86,12 @@ input[type=search]{flex:1 1 220px}select{max-width:100%}
 .foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px;font-size:14px}
 .pager{margin-bottom:12px}
 .ans{color:var(--red);font-weight:700}
-.reveal{font:inherit;font-size:14px;border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
+.reveal{font:inherit;font-size:14px;border:1px solid var(--red);background:transparent;color:var(--red);border-radius:999px;cursor:pointer;padding:5px 14px;min-height:36px}
+.reveal:hover{background:var(--redbg)}
+.ansgrp{white-space:nowrap}
+.exts{margin-left:auto;display:inline-flex;gap:14px}
+.foot a.ext{color:var(--mute);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;display:inline-flex;align-items:center}
+.foot a.ext:hover{color:var(--red);text-decoration-color:var(--red)}
 .exp{margin-top:10px;padding:10px 12px;border-left:3px solid var(--red);background:var(--redbg);border-radius:0 8px 8px 0;font-size:15px}
 a{color:var(--red)}
 .pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:18px 0 40px;flex-wrap:wrap}
@@ -98,7 +110,7 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 #res{width:100%;color:var(--red);font-weight:700}#res:empty{display:none}
 .sbtn{font:inherit;font-weight:700;border:0;background:var(--red);color:#fff;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;white-space:nowrap}.sbtn:disabled{opacity:.45;cursor:default}
 .totop{position:static;width:44px;height:44px;flex:none;box-shadow:none}
-@media(max-width:600px){.dockin{gap:8px}.sbtn{padding:10px 14px}.trow{grid-template-columns:minmax(0,1fr) 8em}.trow .track{grid-column:1/-1;order:3}.card{padding:14px}}
+@media(max-width:600px){.trow .nm{white-space:normal}.chip,.tools button,.tools label,.star,.reveal,.tgall,.thead,.trow{min-height:44px}.foot a.ext{min-height:44px}.dockin{gap:8px}.sbtn{padding:10px 14px}.trow{grid-template-columns:minmax(0,1fr) 8em}.trow .track{grid-column:1/-1;order:3}.card{padding:14px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 </head>
@@ -111,7 +123,7 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 </header>
 <div class="tabs" id="tabs"></div>
 <section class="topics" aria-label="評鑑主題">
-<h2>評鑑主題與評鑑內容（依官方〈評鑑內容範圍參考〉115.12版；點選篩選，再點一次取消）</h2>
+<div class="thd"><h2>評鑑主題與評鑑內容（依官方〈評鑑內容範圍參考〉115.12版）</h2><button type="button" class="tgall" id="tgAll">全部展開</button></div><p class="thint">點主題展開評鑑內容，再點內容篩選題目；再點一次取消篩選。</p>
 <div id="topics"></div>
 <div class="legend"><span>題數</span><span class="r">其中重複出現的題目</span></div>
 </section>
@@ -140,7 +152,7 @@ footer{font-size:13px;color:var(--mute);padding:0 0 40px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let Q=[],lv='初級',sj='',tp='',ct='',page=0,R=[],order=null,st={ans:{},sub:{},star:{}},docRef=null,saveT=null,lastScore='';
+let Q=[],openG=new Set(),lv='初級',sj='',tp='',ct='',page=0,R=[],order=null,st={ans:{},sub:{},star:{}},docRef=null,saveT=null,lastScore='';
 const F={fHot:false,fImg:false,fStar:false,fWrong:false,fNew:false,fShow:false,fShuf:false};
 const PER=50,SJN={'初級':{'科目一':'人工智慧基礎概論','科目二':'生成式/代理式AI應用與規劃'},'中級':{'科目一':'人工智慧技術應用與規劃','科目二':'大數據處理分析與應用','科目三':'機器學習技術與應用'}};
 const OFF='https://www.ipas.org.tw/api/proxy/uploads/certification_resource/bf93f438f7be48d295c1b40a34d79f3d/';
@@ -190,7 +202,9 @@ function renderHead(){
   const row=(A,label,attr,on,cls)=>{const h=A.filter(x=>x.dup).length,dn=A.filter(isSub).length;
     return `<button class="trow ${cls}" ${attr} aria-pressed="${on}"><span class="nm">${esc(label)}</span><span class="track"><i style="width:${(A.length-h)/mx*100}%"></i><b style="width:${h/mx*100}%"></b></span><span class="ct">${A.length}題・做過${dn}</span></button>`};
   $('#topics').innerHTML=tps.map(t=>{const A=B.filter(x=>x.tp===t),cts=[...new Set(A.map(x=>x.ct))].sort(cmp);
-    return `<div class="tgroup">${`<button class="thead" data-tp="${esc(t)}" aria-pressed="${tp===t&&!ct}"><span>${esc(t)}</span><small>${A.length}題</small></button>`}${cts.map(c=>row(A.filter(x=>x.ct===c),c,`data-ct="${esc(c)}"`,ct===c,'sub')).join('')}</div>`}).join('');
+    const op=openG.has(t)||tp===t||cts.includes(ct),dn=A.filter(isSub).length;
+    return `<div class="tgroup"><button class="thead" data-tg="${esc(t)}" aria-expanded="${op}"><span class="chev" aria-hidden="true">${op?'▾':'▸'}</span><span class="tn">${esc(t)}</span><small>${A.length}題・做過${dn}</small></button>${op?row(A,'本主題全部題目',`data-tp="${esc(t)}"`,tp===t&&!ct,'sub all')+cts.map(c=>row(A.filter(x=>x.ct===c),c,`data-ct="${esc(c)}"`,ct===c,'sub')).join(''):''}</div>`}).join('');
+  const allOpen=tps.every(t=>openG.has(t));$('#tgAll').textContent=allOpen?'全部收合':'全部展開';
   const ps=[...new Map(B.map(x=>[x.pid,x.pt])).entries()],cur=$('#paper').value;
   $('#paper').innerHTML='<option value="">全部試卷</option>'+ps.map(([id,t])=>`<option value="${id}" ${id===cur?'selected':''}>${esc(t)}</option>`).join('');
 }
@@ -200,11 +214,11 @@ function card(x){
     if(show&&x.a.includes(L))c='ok';else if(g&&a===L)c='no';else if(a===L)c='sel';
     return `<button class="opt ${c}" data-k="${x.k}" data-o="${L}" ${g?'aria-disabled="true"':''}><b>${L}</b><span>${esc(t)}</span></button>`}).join('');
   let foot='';
-  if(g)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span>正確答案：<span class="ans">${esc(x.a)}</span><button class="reveal" data-clr="${x.k}">重做</button>`;
-  else if(show)foot=`正確答案：<span class="ans">${esc(x.a)}</span>${a?`<span>（你選 ${esc(a)}，尚未提交）</span>`:''}`;
+  if(g)foot=`<span class="ans">${a===x.a?'✓ 答對':'✗ 答錯，你選 '+esc(a)}</span><span class="ansgrp">正確答案 <b class="ans">${esc(x.a)}</b></span><button class="reveal" data-clr="${x.k}">重做</button>`;
+  else if(show)foot=`<span class="ansgrp">正確答案 <b class="ans">${esc(x.a)}</b></span>${a?`<span>（你選 ${esc(a)}，尚未提交）</span>`:''}`;
   else foot=`${a?`<span class="picked">已選 ${esc(a)}</span>`:''}<button class="reveal" data-rev="${x.k}">看答案</button>`;
-  const links=`<a href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">原試卷</a>`+(x.file?`<a href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF</a>`:'');
-  return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag" title="${esc(x.tp)}">${esc(x.ct)}</span><span class="tag ${x.src==='official'?'off':''}">${esc(x.pt)} 第${x.n}題</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題截圖（官方PDF）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
+  const links=`<span class="exts"><a class="ext" href="https://yamol.tw/exam/${esc(x.pid)}" target="_blank" rel="noopener">原試卷 ↗</a>`+(x.file?`<a class="ext" href="${OFF}${encodeURIComponent(x.file)}" target="_blank" rel="noopener">官方PDF ↗</a>`:'')+'</span>';
+  return `<article class="card" data-card="${x.k}"><div class="meta"><span class="tag">${esc(x.sj)}</span><span class="tag" title="${esc(x.tp)}">${esc(x.ct)}</span><span class="tag src ${x.src==='official'?'off':''}">第${x.n}題｜${esc(x.pt)}</span>${x.dup?`<span class="tag hot">重複出現 ×${x.dup}</span>`:''}${x.img?'<span class="tag img">附原題截圖（官方PDF）</span>':''}${x.nofig?'<span class="tag img">原題有圖，來源未附</span>':''}<button class="star" data-star="${x.k}" aria-pressed="${!!st.star[x.k]}" aria-label="標記">${st.star[x.k]?'★':'☆'}</button></div>
   <div class="q"><span class="qno">${R.indexOf(x)+1}.</span> ${esc(x.q)}</div>${(x.img||[]).map(s=>`<img class="qimg" src="${esc(s)}" alt="附圖" loading="lazy">`).join('')}
   <div class="opts">${opts}</div><div class="foot">${foot}${links}</div>
   ${show&&x.fix?`<div class="exp">此題阿摩原標「${esc(x.fix)}」，與官方公告答案不同，已改用官方答案 ${esc(x.a)}。</div>`:''}
@@ -239,6 +253,8 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.lv){lv=t.dataset.lv;sj='';tp='';ct='';$('#paper').value='';location.hash=lv==='初級'?'junior':'senior';render();return}
   if('sj' in t.dataset){sj=t.dataset.sj;tp='';ct='';$('#paper').value='';render();return}
+  if(t.dataset.tg){const g=t.dataset.tg;openG.has(g)?openG.delete(g):openG.add(g);renderHead();return}
+  if(t.id==='tgAll'){const tps=[...new Set(base().map(x=>x.tp))];const all=tps.every(g=>openG.has(g));tps.forEach(g=>all?openG.delete(g):openG.add(g));renderHead();return}
   if(t.dataset.tp){const on=tp===t.dataset.tp&&!ct;tp=on?'':t.dataset.tp;ct='';render();return}
   if(t.dataset.ct){ct=ct===t.dataset.ct?'':t.dataset.ct;tp='';render();return}
   if(t.id in F){F[t.id]=!F[t.id];t.setAttribute('aria-pressed',F[t.id]);if(t.id==='fShuf')order=null;render();return}
